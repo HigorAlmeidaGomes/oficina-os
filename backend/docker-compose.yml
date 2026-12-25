@@ -1,0 +1,24 @@
+# Banco de desenvolvimento. Senha fixa só para testes locais; não use em produção.
+# Ela só vale na criação do volume. Para trocar depois: ALTER USER no banco e user-secrets.
+name: oficina-os
+
+services:
+  db:
+    image: postgres:16
+    container_name: oficina-os-db
+    environment:
+      POSTGRES_DB: oficina
+      POSTGRES_USER: oficina
+      POSTGRES_PASSWORD: oficina
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - oficina-os-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oficina -d oficina"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  oficina-os-db-data:

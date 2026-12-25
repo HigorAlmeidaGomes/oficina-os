@@ -1,0 +1,17 @@
+# ---- Build, dependencias e segredos ----
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+node_modules/
+.expo/
+dist/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+appsettings.Production.json
+/backend/**/uploads/
